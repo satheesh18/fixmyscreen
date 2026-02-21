@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FixMyScren Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>♿ FixMyScren Settings</h1>
+      <p>Customize your accessibility experience</p>
+    </header>
+    
+    <nav class="tabs">
+      <button class="tab active" data-tab="color">Color & Vision</button>
+      <button class="tab" data-tab="text">Text & Reading</button>
+      <button class="tab" data-tab="voice">Voice</button>
+      <button class="tab" data-tab="motor">Motor</button>
+      <button class="tab" data-tab="advanced">Advanced</button>
+    </nav>
+    
+    <div class="content">
+      <!-- Color & Vision Tab -->
+      <div class="tab-content active" id="color-tab">
+        <h2>Color & Vision Settings</h2>
+        
+        <div class="setting-group">
+          <label>Color Blindness Type:</label>
+          <select id="colorBlindnessType">
+            <option value="none">None</option>
+            <option value="protanopia">Protanopia (Red-Blind)</option>
+            <option value="deuteranopia">Deuteranopia (Green-Blind)</option>
+            <option value="tritanopia">Tritanopia (Blue-Blind)</option>
+          </select>
+        </div>
+        
+        <div class="setting-group">
+          <label>Contrast Level:</label>
+          <select id="contrastLevel">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        
+        <div class="setting-group">
+          <label>
+            <input type="checkbox" id="darkMode">
+            Dark Mode
+          </label>
+        </div>
+      </div>
+      
+      <!-- Text & Reading Tab -->
+      <div class="tab-content" id="text-tab">
+        <h2>Text & Reading Settings</h2>
+        
+        <div class="setting-group">
+          <label>
+            <input type="checkbox" id="dyslexiaMode">
+            Enable Dyslexia Mode
+          </label>
+        </div>
+        
+        <div class="setting-group">
+          <label>Dyslexia Font:</label>
+          <select id="dyslexiaFont">
+            <option value="OpenDyslexic">OpenDyslexic</option>
+            <option value="Comic Sans MS">Comic Sans MS</option>
+            <option value="Arial">Arial</option>
+          </select>
+        </div>
+        
+        <div class="setting-group">
+          <label>Letter Spacing: <span id="letterSpacingValue">1x</span></label>
+          <input type="range" id="letterSpacing" min="1" max="3" step="0.1" value="1">
+        </div>
+        
+        <div class="setting-group">
+          <label>Line Spacing: <span id="lineSpacingValue">1.5x</span></label>
+          <input type="range" id="lineSpacing" min="1" max="3" step="0.1" value="1.5">
+        </div>
+        
+        <div class="setting-group">
+          <label>Word Spacing: <span id="wordSpacingValue">1x</span></label>
+          <input type="range" id="wordSpacing" min="1" max="3" step="0.1" value="1">
+        </div>
+        
+        <div class="setting-group">
+          <label>
+            <input type="checkbox" id="simplifyText">
+            Enable Text Simplification
+          </label>
+        </div>
+        
+        <div class="setting-group">
+          <label>Reading Level (Grade): <span id="readingLevelValue">8</span></label>
+          <input type="range" id="readingLevel" min="3" max="12" step="1" value="8">
+        </div>
+        
+        <div class="setting-group">
+          <label>Simplification Level:</label>
+          <select id="simplificationLevel">
+            <option value="light">Light</option>
+            <option value="medium">Medium</option>
+            <option value="heavy">Heavy</option>
+          </select>
+        </div>
+      </div>
+      
+      <!-- Voice Tab -->
+      <div class="tab-content" id="voice-tab">
+        <h2>Voice Settings</h2>
+        
+        <div class="setting-group">
+          <label>
+            <input type="checkbox" id="voiceEnabled">
+            Enable Voice Features
+          </label>
+        </div>
+        
+        <div class="setting-group">
+          <label>Speech Speed: <span id="voiceSpeedValue">1.0x</span></label>
+          <input type="range" id="voiceSpeed" min="0.5" max="2" step="0.1" value="1">
+        </div>
+        
+        <div class="info-box">
+          <h3>Keyboard Shortcuts:</h3>
+          <ul>
+            <li><kbd>Alt + R</kbd> - Read selected text</li>
+            <li><kbd>Alt + A</kbd> - Read entire page</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Motor Tab -->
+      <div class="tab-content" id="motor-tab">
+        <h2>Motor Assistance Settings</h2>
+        
+        <div class="setting-group">
+          <label>
+            <input type="checkbox" id="motorAssist">
+            Enable Motor Assistance
+          </label>
+        </div>
+        
+        <div class="setting-group">
+          <label>Click Target Size: <span id="clickTargetSizeValue">1x</span></label>
+          <input type="range" id="clickTargetSize" min="1" max="2" step="0.1" value="1">
+        </div>
+      </div>
+      
+      <!-- Advanced Tab -->
+      <div class="tab-content" id="advanced-tab">
+        <h2>Advanced Settings</h2>
+        
+        <div class="setting-group">
+          <label>API Endpoint:</label>
+          <input type="text" id="apiEndpoint" value="http://localhost:8000/api" placeholder="http://localhost:8000/api">
+        </div>
+        
+        <div class="setting-group">
+          <button id="exportSettings" class="btn">Export Settings</button>
+          <button id="importSettings" class="btn">Import Settings</button>
+          <input type="file" id="importFile" accept=".json" style="display: none;">
+        </div>
+        
+        <div class="setting-group">
+          <button id="resetSettings" class="btn btn-danger">Reset to Defaults</button>
+        </div>
+        
+        <div class="info-box">
+          <h3>About FixMyScren</h3>
+          <p>Version 1.0.0</p>
+          <p>AI-powered web accessibility for everyone</p>
+        </div>
+      </div>
+    </div>
+    
+    <footer>
+      <button id="saveSettings" class="btn btn-primary">Save Settings</button>
+      <div id="saveStatus"></div>
+    </footer>
+  </div>
+  
+  <script src="options.js"></script>
+</body>
+</html>

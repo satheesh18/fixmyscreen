@@ -1,0 +1,56 @@
+/* Floating widget styles */
+#accessiweb-widget {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.accessiweb-widget-content {
+  background: #2196F3;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+}
+
+.accessiweb-widget-content:hover {
+  transform: scale(1.1);
+}
+
+#accessiweb-toggle {
+  width: 56px;
+  height: 56px;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+#accessiweb-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Focus mode highlight */
+.accessiweb-focus-highlight {
+  background-color: rgba(255, 235, 59, 0.3) !important;
+  padding: 4px !important;
+  border-radius: 2px !important;
+}
+
+/* Reading guide */
+.accessiweb-reading-guide {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #2196F3;
+  pointer-events: none;
+  z-index: 999998;
+  box-shadow: 0 0 10px rgba(33, 150, 243, 0.5);
+}

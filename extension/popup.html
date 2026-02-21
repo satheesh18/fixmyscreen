@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FixMyScren</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>♿ FixMyScren</h1>
+      <p class="subtitle">AI-Powered Accessibility</p>
+    </header>
+    
+    <div class="profile-section">
+      <label for="profile">Quick Profile:</label>
+      <select id="profile">
+        <option value="custom">Custom</option>
+        <option value="colorblind">Color Blind</option>
+        <option value="dyslexia">Dyslexia Friendly</option>
+        <option value="low-vision">Low Vision</option>
+        <option value="cognitive">Cognitive Support</option>
+        <option value="motor">Motor Assist</option>
+      </select>
+    </div>
+    
+    <div class="features">
+      <div class="feature-toggle">
+        <label>
+          <input type="checkbox" id="colorTransform">
+          <span>Color Transformation</span>
+        </label>
+        <button class="settings-btn" data-feature="color">⚙️</button>
+      </div>
+      
+      <div class="feature-toggle">
+        <label>
+          <input type="checkbox" id="dyslexia">
+          <span>Dyslexia Mode</span>
+        </label>
+        <button class="settings-btn" data-feature="dyslexia">⚙️</button>
+      </div>
+      
+      <div class="feature-toggle">
+        <label>
+          <input type="checkbox" id="textSimplify">
+          <span>Text Simplification</span>
+        </label>
+        <button class="settings-btn" data-feature="text">⚙️</button>
+      </div>
+      
+      <div class="feature-toggle">
+        <label>
+          <input type="checkbox" id="voice">
+          <span>Voice Features</span>
+        </label>
+        <button class="settings-btn" data-feature="voice">⚙️</button>
+      </div>
+      
+      <div class="feature-toggle">
+        <label>
+          <input type="checkbox" id="motorAssist">
+          <span>Motor Assist</span>
+        </label>
+        <button class="settings-btn" data-feature="motor">⚙️</button>
+      </div>
+    </div>
+    
+    <div class="quick-actions">
+      <button id="readPage" class="action-btn">🔊 Read Page</button>
+      <button id="stopReading" class="action-btn stop-btn" style="display:none;">⏹ Stop</button>
+      <button id="simplifyNow" class="action-btn">📝 Simplify Now</button>
+    </div>
+    
+    <footer>
+      <button id="openOptions" class="link-btn">Advanced Settings</button>
+      <button id="resetPage" class="link-btn">Reset Page</button>
+    </footer>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
